@@ -1,0 +1,21 @@
+[build]
+# Default to Cortex-M4F (STM32F4xx) target
+# User requested board: stm32f49i-disco (Cortex-M4F)
+target = "thumbv7em-none-eabihf"
+
+# Optional: set a runner. Uncomment and set the exact chip if using probe-rs.
+[target.thumbv7em-none-eabihf]
+runner = "probe-rs run --chip STM32F429ZI"
+rustflags = ["-C", "link-arg=-Tlink.x", "-C", "link-arg=--nmagic"]
+
+[profile.dev]
+# Smaller code, faster links on embedded
+codegen-units = 1
+debug = true
+lto = false
+
+[profile.release]
+codegen-units = 1
+debug = false
+lto = true
+opt-level = "s"
