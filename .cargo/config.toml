@@ -1,7 +1,8 @@
 [build]
 # Default to Cortex-M4F (STM32F4xx) target
 # User requested board: stm32f49i-disco (Cortex-M4F)
-target = "thumbv7em-none-eabihf"
+# Commented out to allow host builds by default
+# target = "thumbv7em-none-eabihf"
 
 # Optional: set a runner. Uncomment and set the exact chip if using probe-rs.
 [target.thumbv7em-none-eabihf]

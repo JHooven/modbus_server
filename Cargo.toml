@@ -10,16 +10,15 @@ edition = "2024"
 # Default host build runs the Tokio TCP Modbus server
 default = ["host"]
 host = []
-# Embedded build for STM32F4 Discovery; no networking
-embedded = []
 
 [target.'cfg(target_os = "none")'.dependencies]
 cortex-m = "0.7"
 cortex-m-rt = "0.7"
 panic-halt = "0.2"
-stm32f4xx-hal = { version = "0.23", features = ["stm32f429"] }
 
 [target.'cfg(not(target_arch = "arm"))'.dependencies]
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
 tokio-modbus = { version = "*", default-features = false, features = ["tcp-server"] }
 anyhow = "1"
+csv = "1"
+rand = "0.8"
