@@ -1,4 +1,6 @@
 use std::collections::HashMap;
+use rand::Rng;
+use tokio::time::{sleep, Duration};
 use std::future;
 use std::net::SocketAddr;
 use std::sync::{Arc, Mutex};
@@ -9,13 +11,31 @@ use tokio_modbus::server::tcp::Server;
 use tokio_modbus::server::Service;
 
 #[derive(Clone)]
-struct ExampleService {
-    input: Arc<Mutex<HashMap<u16, u16>>>,
-    holding: Arc<Mutex<HashMap<u16, u16>>>,
+pub struct ExampleService {
+    pub input: Arc<Mutex<HashMap<u16, u16>>>,
+    pub holding: Arc<Mutex<HashMap<u16, u16>>>,
 }
 
 impl ExampleService {
-    fn new() -> Self {
+    pub fn new() -> Self {
+            /// Periodically updates all registers with random values every ~15 seconds
+            pub async fn periodic_random_update(input: Arc<Mutex<HashMap<u16, u16>>>, holding: Arc<Mutex<HashMap<u16, u16>>>) {
+                loop {
+                    {
+                        let mut input_map = input.lock().unwrap();
+                        for v in input_map.values_mut() {
+                            *v = rand::thread_rng().gen();
+                        }
+                    }
+                    {
+                        let mut holding_map = holding.lock().unwrap();
+                        for v in holding_map.values_mut() {
+                            *v = rand::thread_rng().gen();
+                        }
+                    }
+                    sleep(Duration::from_secs(15)).await;
+                }
+            }
         let mut in_map = HashMap::new();
         in_map.insert(0, 42);
 

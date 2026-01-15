@@ -7,6 +7,19 @@ mod host;
 #[cfg(not(target_os = "none"))]
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
+    use host::ExampleService;
+    use std::sync::Arc;
+    use tokio::spawn;
+
+    // Create the shared ExampleService instance
+    let service = ExampleService::new();
+    let input = Arc::clone(&service.input);
+    let holding = Arc::clone(&service.holding);
+
+    // Spawn the periodic random update task
+    spawn(ExampleService::periodic_random_update(input, holding));
+
+    // Start the server (each connection gets its own ExampleService clone)
     host::run().await
 }
 
