@@ -1,0 +1,15 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Run modbus_server (stlink)",
+            "type": "cargo",
+            "request": "launch",
+            "args": ["--servertype", "stlink"],
+            "cwd": "${workspaceFolder}",
+            "problemMatcher": ["$rustc"],
+            "env": {},
+            "sourceLanguages": ["rust"]
+        }
+    ]
+}
